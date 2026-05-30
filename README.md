@@ -19,7 +19,7 @@ The project demonstrates two Panda arms grasping and moving a shared object in s
 
 **Demo video:**
 
-[![Demo Video](https://github.com/EhtishamAshraf/rh8d_mujoco_ros2_control/blob/6e2285dd5158654c70342f12fa1c80b0b7976ec1/assets/6.png)](https://youtu.be/q22jv_Z3vqA)
+[![Demo Video](https://github.com/EhtishamAshraf/dual-arm-manipulation/blob/59f014ee195bb6e06bb1b991860cdc606f412934/assets/1.png)](https://youtu.be/q22jv_Z3vqA)
 
 ---
 
