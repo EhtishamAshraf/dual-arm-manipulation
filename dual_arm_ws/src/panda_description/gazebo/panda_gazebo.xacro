@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="robot_controllers" default=""/>
+  <xacro:property name="robot_controllers" value="$(arg robot_controllers)"/>
+
+  <xacro:property name="panda_gray" value="0.6 0.6 0.6 1.0"/>
+
+  <xacro:macro name="gz_material" params="link">
+    <gazebo reference="${link}">
+      <visual>
+        <material>
+          <ambient>${panda_gray}</ambient>
+          <diffuse>${panda_gray}</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+    </gazebo>
+  </xacro:macro>
+
+  <!-- Gazebo materials -->
+  <xacro:gz_material link="left_panda_panda_link0"/>
+  <xacro:gz_material link="right_panda_panda_link0"/>
+
+  <xacro:gz_material link="left_panda_panda_link1"/>
+  <xacro:gz_material link="left_panda_panda_link2"/>
+  <xacro:gz_material link="left_panda_panda_link3"/>
+  <xacro:gz_material link="left_panda_panda_link4"/>
+  <xacro:gz_material link="left_panda_panda_link5"/>
+  <xacro:gz_material link="left_panda_panda_link6"/>
+  <xacro:gz_material link="left_panda_panda_link7"/>
+
+  <xacro:gz_material link="right_panda_panda_link1"/>
+  <xacro:gz_material link="right_panda_panda_link2"/>
+  <xacro:gz_material link="right_panda_panda_link3"/>
+  <xacro:gz_material link="right_panda_panda_link4"/>
+  <xacro:gz_material link="right_panda_panda_link5"/>
+  <xacro:gz_material link="right_panda_panda_link6"/>
+  <xacro:gz_material link="right_panda_panda_link7"/>
+
+  <xacro:gz_material link="left_panda_panda_hand"/>
+  <xacro:gz_material link="right_panda_panda_hand"/>
+
+  <xacro:gz_material link="left_panda_panda_leftfinger"/>
+  <xacro:gz_material link="left_panda_panda_rightfinger"/>
+  <xacro:gz_material link="right_panda_panda_leftfinger"/>
+  <xacro:gz_material link="right_panda_panda_rightfinger"/>
+
+  <!-- gz_ros2_control plugin -->
+  <gazebo>
+    <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <robot_param>robot_description</robot_param>
+      <robot_param_node>robot_state_publisher</robot_param_node>
+      <parameters>${robot_controllers}</parameters>
+      <controller_manager_name>controller_manager</controller_manager_name>
+    </plugin>
+  </gazebo>
+
+</robot>

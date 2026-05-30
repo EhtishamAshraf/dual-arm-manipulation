@@ -1,0 +1,57 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <model name="cooperative_bar">
+    <static>false</static>
+    <pose>0 0 0 0 0 0</pose>
+
+    <link name="bar_link">
+      <inertial>
+        <mass>0.10</mass>
+        <inertia>
+          <ixx>0.000015</ixx>
+          <iyy>0.002091</iyy>
+          <izz>0.002091</izz>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyz>0.0</iyz>
+        </inertia>
+      </inertial>
+
+      <visual name="bar_visual">
+        <geometry>
+          <box>
+            <size>0.50 0.03 0.03</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.8 0.25 0.1 1.0</ambient>
+          <diffuse>0.8 0.25 0.1 1.0</diffuse>
+        </material>
+      </visual>
+
+      <collision name="bar_collision">
+        <geometry>
+          <box>
+            <size>0.50 0.03 0.020</size>
+          </box>
+        </geometry>
+
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.8</mu>
+              <mu2>0.8</mu2>
+            </ode>
+          </friction>
+
+          <contact>
+            <ode>
+              <kp>20000</kp>
+              <kd>5</kd>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+    </link>
+  </model>
+</sdf>
